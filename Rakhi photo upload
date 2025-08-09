@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakshabandhan Photo Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        .header {
+            margin-bottom: 20px;
+        }
+        .header img {
+            width: 100px; /* Rakhi image size */
+        }
+        .step {
+            display: none; /* Initially hide all steps */
+        }
+        .active {
+            display: block; /* Show active step */
+        }
+        input[type="file"] {
+            margin: 20px 0;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .frame {
+            margin: 10px;
+            padding: 5px;
+            position: relative;
+            display: inline-block;
+        }
+        img {
+            max-width: 200px;
+            border-radius: 10px;
+        }
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        /* Frame Styles */
+        .frame1 {
+            border: 10px solid #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+        .frame2 {
+            border: 10px solid #00ccff;
+            box-shadow: 0 0 15px rgba(0, 204, 255, 0.5);
+        }
+        .frame3 {
+            border: 10px solid #ff00cc;
+            box-shadow: 0 0 15px rgba(255, 0, 204, 0.5);
+        }
+        .frame4 {
+            border: 10px solid #00ff00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+        .frame5 {
+            border: 10px solid #ff9900;
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.5);
+        }
+        .sayari {
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+        }
+        .arrow {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="https://example.com/rakhi.png" alt="Rakhi"> <!-- Replace with your Rakhi image URL -->
+        <h1>Happy Raksha Bandhan</h1>
+    </div>
+
+    <div class="step active" id="step1">
+        <p>🎉 Welcome to the Raksha Bandhan Photo Upload! 🎉</p>
+        <div class="arrow">👆</div>
+        <button onclick="nextStep(2)">Continue</button>
+    </div>
+
+    <div class="step" id="step2">
+        <p>Choose your photo to upload:</p>
+        <input type="file" id="photos" accept="image/*" multiple required>
+        <div class="arrow">👇</div>
+        <button onclick="uploadPhotos()">Upload Photos</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class="step" id="step3">
+        <p>Photos uploaded successfully!</p>
+        <button onclick="nextStep(2)">Upload More Photos</button>
+    </div>
+
+    <script>
+        const frameClasses = [
+            'frame1',
+            'frame2',
+            'frame3',
+            'frame4',
+            'frame5'
+        ];
+
+        const sayariList = [
+            "भाई-बहन का रिश्ता है अनमोल,\nसाथ में बिताए हर पल हैं गोल।\nरक्षा बंधन पर ये वादा है हमारा,\nसदा रहेंगे हम एक-दूसरे के सहारा।",
+            "रक्षा बंधन का ये पावन पर्व,\nभाई-बहन का है ये अनमोल सफर।\nसाथ में रहेंगे हम हर मुश्किल में,\nप्यार से भरा है हमारा ये सफर।",
+            "भाई की रक्षा का वचन है ये,\nबहन का प्यार है सच्चा और गहरा।\nरक्षा बंधन पर ये वादा है हमारा,\nसाथ रहेंगे हम हर पल, हर सवेरा।",
+            "संग है भाई, संग है बहन,\nरक्षा बंधन का है ये प्यारा बंधन।\nसाथ में बिताए हर एक लम्हा,\nप्यार से भरा है हमारा ये सफर।",
+            "भाई-बहन का रिश्ता है सबसे प्यारा,\nरक्षा बंधन पर ये वादा है हमारा।\nसाथ रहेंगे हम हर मुश्किल में,\nप्यार से भरा है हमारा ये सफर।"
+        ];
+
+        function nextStep(step) {
+            const steps = document.querySelectorAll('.step');
+            steps.forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+        }
+
+        function uploadPhotos() {
+            const files = document.getElementById('photos').files;
+            const gallery = document.getElementById('gallery');
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+
+                    const frame = document.createElement('div');
+                    frame.className = 'frame ' + frameClasses[i % frameClasses.length]; // Apply frame automatically
+                    frame.appendChild(img);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-btn';
+                    removeBtn.innerText = 'Remove';
+                    removeBtn.onclick = function() {
+                        gallery.removeChild(frame);
+                    };
+                    frame.appendChild(removeBtn);
+
+                    // Random Sayari Selection
+                    const randomIndex = Math.floor(Math.random() * sayariList.length);
+                    const sayari = document.createElement('div');
+                    sayari.className = 'sayari';
+                    sayari.innerText = sayariList[randomIndex]; // Random sayari
+                    frame.appendChild(sayari);
+
+                    gallery.appendChild(frame);
+                }
+                reader.readAsDataURL(file);
+            }
+            nextStep(3); // Move to the success step
+        }
+    </script>
+</body>
+</html>
